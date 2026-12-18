@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "LearningGoals",
+  "short_name": "LearningGoals",
+  "description": "Plan lessons, build habits and track focused study.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#14634e",
+  "background_color": "#f4f6f3",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
