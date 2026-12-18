@@ -1,0 +1,560 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: #19362f;
+  background: #f5f7f4;
+}
+nav,
+.brand,
+.tabs,
+button,
+header,
+article,
+aside,
+.fire,
+.hero small,
+.symbol {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav,
+header,
+aside {
+  justify-content: space-between;
+}
+nav {
+  background: white;
+  border-bottom: 1px solid #dde5de;
+  padding: 16px max(4%, (100% - 1120px)/2);
+}
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.9px;
+}
+.brand svg,
+.symbol {
+  background: #17604c;
+  color: white;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 12px;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: 600 14px system-ui;
+  color: #526961;
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  justify-content: center;
+}
+button:hover,
+.selected,
+fieldset button[aria-pressed="true"],
+.symbol {
+  background: #e2f2e8;
+  color: #115c46;
+}
+.primary,
+.checked,
+.primary:hover {
+  background: #14634e;
+  color: white;
+  padding: 12px 18px;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+main {
+  width: min(1120px, 92%);
+  margin: 34px auto 80px;
+}
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: 36px;
+}
+h2 {
+  font-size: 20px;
+}
+small,
+p,
+aside {
+  color: #62746e;
+}
+small {
+  display: block;
+  font-size: 13px;
+}
+.date {
+  font-size: 14px;
+  font-weight: 500;
+}
+.hero {
+  background:
+    linear-gradient(90deg, #124e40 30%, transparent 68%),
+    url(./hills.svg) right bottom/auto 100% no-repeat,
+    #216250;
+  border-radius: 20px;
+  color: white;
+  margin: 20px 0 4px;
+  padding: 28px 34px;
+}
+.hero small {
+  color: #deeee6;
+}
+.hero small:first-child {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.hero h2 {
+  font-size: 28px;
+  margin: 3px 0 10px;
+}
+progress {
+  appearance: none;
+  border: none;
+  background: #e5ede7;
+  border-radius: 10px;
+  width: 100%;
+  height: 6px;
+  display: block;
+  overflow: hidden;
+  margin-top: 9px;
+  accent-color: #288466;
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: #288466;
+}
+.hero progress {
+  width: min(320px, 60%);
+  margin-bottom: 15px;
+  background: #ffffff38;
+  height: 8px;
+}
+.hero progress::-webkit-progress-value {
+  background: #ffda8a;
+}
+.grid,
+.pair {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.grid > *,
+.grow,
+.pair > * {
+  min-width: 0;
+}
+section,
+aside,
+dialog {
+  border: 1px solid #e0e7e1;
+  border-radius: 18px;
+  background: white;
+  margin-top: 18px;
+  padding: 18px 22px;
+  box-shadow: 0 3px 9px #163d2a04;
+}
+aside {
+  padding: 8px 20px;
+  background: #edf4eb;
+}
+article {
+  border-top: 1px solid #edf0ee;
+  padding: 17px 0;
+  gap: 12px;
+}
+article:last-child {
+  padding-bottom: 5px;
+}
+section header {
+  margin-bottom: 12px;
+}
+em,
+.tag,
+.fire {
+  font: 600 12px system-ui;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #edf2ef;
+  color: #46635b;
+  vertical-align: middle;
+}
+.High {
+  background: #ffebe6;
+  color: #aa4327;
+}
+.Medium,
+.fire {
+  background: #fff3d9;
+  color: #96600d;
+}
+.grow {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+strong {
+  font-weight: 600;
+}
+.done {
+  text-decoration: line-through;
+  color: #798983;
+}
+.box {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid #b6c9bf;
+  border-radius: 7px;
+}
+.checked {
+  border-color: #14634e;
+}
+article button {
+  padding: 5px;
+}
+article button svg {
+  width: 16px;
+}
+.late,
+[role="alert"] {
+  color: #b33524;
+}
+dialog {
+  width: min(450px, 96%);
+  margin: auto;
+  padding: 26px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #09251e77;
+}
+form {
+  display: grid;
+  gap: 17px;
+  margin-top: 18px;
+  max-width: 550px;
+}
+input:not([hidden]),
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #cad6cf;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  margin-top: 5px;
+}
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+fieldset button {
+  padding: 8px;
+}
+@media (max-width: 960px) {
+  nav {
+    flex-direction: column;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tabs {
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .hero {
+    background-size:
+      auto,
+      65% auto;
+  }
+  .tabs button {
+    flex-direction: column;
+    font-size: 11px;
+    padding: 7px;
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    padding: 10px 0;
+  }
+  main {
+    margin-top: 20px;
+  }
+  .hero {
+    padding: 20px;
+    background-size:
+      auto,
+      52% auto;
+  }
+  .hero h2 {
+    font-size: 22px;
+  }
+  .hero small {
+    font-size: 11px;
+  }
+  section {
+    padding: 14px;
+  }
+  article {
+    gap: 6px;
+    font-size: 14px;
+  }
+  article small {
+    font-size: 12px;
+  }
+  .symbol {
+    display: none;
+  }
+  .primary {
+    padding: 11px;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .tabs button {
+    padding: 6px 3px;
+  }
+  .pair {
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+  aside {
+    font-size: 13px;
+  }
+  .date {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+}
+.courses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.courses section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.courses label,
+.courses fieldset,
+details,
+.providers {
+  display: block;
+  margin: 14px 0;
+}
+.courses input {
+  max-width: 100%;
+}
+.courses .pair label {
+  margin: 0;
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cad6cf;
+  resize: vertical;
+  margin-top: 6px;
+}
+a,
+summary {
+  color: #14634e;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+.providers {
+  display: flex;
+  gap: 12px;
+}
+.providers a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #cad6cf;
+  border-radius: 10px;
+  text-decoration: none;
+}
+.preview {
+  grid-column: 1/-1;
+  margin-top: 0;
+}
+.preview header {
+  flex-wrap: wrap;
+}
+@media (max-width: 1080px) {
+  nav {
+    flex-direction: column;
+  }
+  .tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 800px) {
+  .courses {
+    display: block;
+  }
+  .preview {
+    margin-top: 16px;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    font-size: 10px;
+  }
+}
+.discover {
+  grid-column: 1/-1;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.courseCard {
+  padding: 16px 16px 8px;
+  border-radius: 14px;
+  background: #f4f8f5;
+  border: 1px solid #dfebe3;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.courseCard:nth-child(3n + 2) {
+  background: #f8f6ef;
+  border-color: #eee8d8;
+}
+.courseCard:nth-child(3n) {
+  background: #f1f6fa;
+  border-color: #dee9f0;
+}
+.courseCard h3 {
+  margin: 6px 0;
+  letter-spacing: -0.035em;
+}
+.courseCard a {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.courseCard footer,
+.filters,
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.courseCard footer {
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid #19362f15;
+  flex-wrap: wrap;
+}
+.courseCard button,
+.slot {
+  color: #11634e;
+  font-weight: 650;
+}
+.filters label {
+  flex: 1;
+  margin: 0;
+}
+.filters select {
+  max-width: 160px;
+}
+.filters {
+  margin-bottom: 18px;
+}
+#schedule {
+  scroll-margin: 24px;
+}
+@media (max-width: 920px) {
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters label {
+    min-width: 100%;
+  }
+}
+.live {
+  padding: 18px;
+  background: #eff6f1;
+  border-radius: 14px;
+  margin: 18px 0;
+}
+.live h3 {
+  margin: 0 0 6px;
+}
+.live form {
+  display: flex;
+  max-width: 760px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.live form input {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+}
+.live select {
+  max-width: 180px;
+}
+.hits {
+  max-height: 390px;
+  overflow: auto;
+  background: white;
+  border-radius: 12px;
+  padding: 0 14px;
+}
