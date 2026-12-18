@@ -1,3 +1,4 @@
+import { native, authenticate, switchPlanner } from "./nativeSync";
 import { hosted, usePlanner, Versions } from "./Sync";
 import Coach from "./Coach";
 import { adapt } from "./learning";
@@ -116,10 +117,35 @@ export default function App() {
     return (
       <main>
         {status}{" "}
-        {hosted && (
-          <a target="_top" href="/signin-with-chatgpt?return_to=/">
-            Sign in with ChatGPT
-          </a>
+        {native ? (
+          <section>
+            <h1>LearningGoals</h1>
+            <p>
+              Sign in to sync this device with your private planner. Your
+              device-only entries stay separate.
+            </p>
+            <button
+              className="primary"
+              onClick={() =>
+                authenticate("login").catch(() =>
+                  warn("Unable to open sign-in. Please retry."),
+                )
+              }
+            >
+              Sign in with ChatGPT
+            </button>{" "}
+            <button onClick={() => switchPlanner(true)}>
+              Use device planner
+            </button>{" "}
+            <button onClick={refresh}>Retry</button>
+            {error}
+          </section>
+        ) : (
+          hosted && (
+            <a target="_top" href="/signin-with-chatgpt?return_to=/">
+              Sign in with ChatGPT
+            </a>
+          )
         )}
       </main>
     );
@@ -386,7 +412,7 @@ export default function App() {
         </header>
         {error && <p role="alert">{error}</p>}
         {notice && <p role="status">{notice}</p>}
-        {hosted ? (
+        {hosted && (
           <div className="syncbar">
             {status}{" "}
             {draft ? (
@@ -407,9 +433,8 @@ export default function App() {
               <button onClick={refresh}>Sync now</button>
             )}
           </div>
-        ) : (
-          <Install show={page === "Settings"} />
         )}
+        <Install show={page === "Settings"} />
         {page === "Settings" && <Versions data={data} save={save} />}
         <Focus
           data={data}

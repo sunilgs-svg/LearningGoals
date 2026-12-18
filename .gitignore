@@ -5,3 +5,13 @@ dist/
 .env*
 !.env.example
 .lg-private/
+
+mobile-dist/
+*.p12
+*.keystore
+*.jks
+*.pass
+native/site.generated.swift
+android/app/src/main/java/app/learninggoals/planner/MainActivity.java
+ios/App/App/AppDelegate.swift
+build/

@@ -1,21 +1,29 @@
+import { native, deviceOnly, authenticate, nativeRequest } from "./nativeSync";
 import { useState, useEffect, useRef } from "react";
 import { schema, empty, table, db, type Data } from "./model";
-export const hosted = document.documentElement.dataset.hosted === "true";
+export const hosted = native
+  ? !deviceOnly
+  : document.documentElement.dataset.hosted === "true";
 class AuthError extends Error {}
 const endpoint = "/lg/sync";
 async function request(query = "", body?: unknown) {
-  const res = await fetch(endpoint + query, {
-    cache: "no-store",
-    redirect: "manual",
-    signal: AbortSignal.timeout(15000),
-    ...(body
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-LG-Write": "1" },
-          body: JSON.stringify(body),
-        }
-      : {}),
-  });
+  const res = native
+    ? await nativeRequest(query, body)
+    : await fetch(endpoint + query, {
+        cache: "no-store",
+        redirect: "manual",
+        signal: AbortSignal.timeout(15000),
+        ...(body
+          ? {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-LG-Write": "1",
+              },
+              body: JSON.stringify(body),
+            }
+          : {}),
+      });
   if (res.type === "opaqueredirect" || [401, 403].includes(res.status))
     throw new AuthError("Sign in again with the original account.");
   if (!res.ok)
@@ -74,6 +82,7 @@ async function signout() {
   });
   if (!ok) return alert("Sync your pending edits before signing out.");
   localStorage.setItem("lg.signedOut", crypto.randomUUID());
+  if (native) return authenticate("logout");
   location.assign("/signout-with-chatgpt?return_to=/");
 }
 export function usePlanner(paused: boolean) {
@@ -314,7 +323,7 @@ export function Versions({
         <>
           <p>
             Signed in with ChatGPT. Open this same private site on each device.
-            This browser keeps an offline copy. Use a trusted device. Saved
+            This device keeps an offline copy. Use a trusted device. Saved
             changes sync when you reconnect or reopen the app. Sign out here to
             clear the copy. Calendar connections, local AI and background
             reminders run in the desktop app.

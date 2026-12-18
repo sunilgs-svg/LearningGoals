@@ -78,3 +78,14 @@ In Settings → Reminders choose a lead time, then Enable background alerts. Sch
 
 The computer must be awake and logged in. Reopen the planner after a reboot or logout to restart the helper and periodically to extend the habit schedule. Alerts more than 15 minutes late are skipped. Calendar changes require the planner to be open to update the queue. No mobile push service or cloud daemon is used.
 
+
+## Native apps • Sprint 11
+
+The app bundles the React planner on iPadOS, Android and Apple Silicon Macs. A device-specific HTTPS client communicates with the same authenticated revision API. The app opens a separate in-app sign-in view without exposing a native bridge to remote pages. Sync retries when the app returns to the foreground. Conflicts preserve local edits until the user chooses a version. Use the device planner for a separate local workspace.
+
+1. Install Node 26, run `npm ci` and configure `LG_SITE_URL` in your shell with your own private Sites HTTPS origin. The placeholder build is for compilation and device-only testing. No personal deployment or signing keys are distributed.
+2. Run `npm run mobile` to generate the native entry points, bundle the planner and sync Capacitor. On macOS run `bash native/mac.sh` for a locally signed build.
+3. For iPad open `ios/App/App.xcodeproj` in Xcode, select a development team and your iPad. The Actions workflow builds an unsigned simulator app only.
+4. For Android use Java 21, Android SDK 35 and `cd android && ./gradlew assembleDebug`. Use a personal signing key for release builds.
+
+The app requires the identity provider to permit embedded sign-in. The local planner remains separate. Do not commit generated deployment-specific files.

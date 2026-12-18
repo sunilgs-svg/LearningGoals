@@ -1,3 +1,4 @@
+import { native, deviceOnly, switchPlanner } from "./nativeSync";
 import { useEffect, useState } from "react";
 type Prompt = Event & {
   prompt: () => Promise<void>;
@@ -10,11 +11,14 @@ window.addEventListener("beforeinstallprompt", (e) => {
   window.dispatchEvent(new Event("lginstall"));
 });
 export default function Install({ show }: { show: boolean }) {
+  const [help, toggle] = useState(false);
   const [offline, set] = useState(!navigator.onLine),
     [cached, cache] = useState(false),
     [prompt, ask] = useState(ready),
     [installed, done] = useState(
-      window.matchMedia?.("(display-mode: standalone)").matches ?? false,
+      window.matchMedia?.("(display-mode: standalone)").matches ||
+        (navigator as Navigator & { standalone?: boolean }).standalone ||
+        false,
     );
   useEffect(() => {
     const net = () => set(!navigator.onLine),
@@ -33,6 +37,20 @@ export default function Install({ show }: { show: boolean }) {
       window.removeEventListener("appinstalled", complete);
     };
   }, []);
+  if (native)
+    return show || deviceOnly ? (
+      <section>
+        <h2>{deviceOnly ? "Device only" : "Connected planner"}</h2>
+        <p>
+          {deviceOnly
+            ? "These entries stay on this device. Export JSON to transfer them."
+            : "Your offline changes sync automatically when connected."}
+        </p>
+        <button onClick={() => switchPlanner(!deviceOnly)}>
+          {deviceOnly ? "Return to synced planner" : "View device-only entries"}
+        </button>
+      </section>
+    ) : null;
   return (
     <>
       {offline && (
@@ -48,21 +66,41 @@ export default function Install({ show }: { show: boolean }) {
             {installed
               ? "Running as an installed app."
               : prompt
-                ? "Install a shortcut to open LearningGoals in its own window."
-                : "Use Install app in a compatible browser, or Share → Add to Home Screen on iPhone. Mobile installation needs an HTTPS copy of this app."}
+                ? "Open LearningGoals in its own window."
+                : "Save the planner to your home screen or Dock."}
           </p>
-          {prompt && !installed && (
+          {!installed && (
             <button
               className="primary"
               onClick={async () => {
+                if (!prompt) {
+                  toggle(!help);
+                  return;
+                }
                 await prompt.prompt();
                 done((await prompt.userChoice).outcome === "accepted");
                 ready = undefined;
                 ask(undefined);
               }}
             >
-              Install app
+              Install LearningGoals
             </button>
+          )}
+          {help && (
+            <div>
+              <p>
+                <b>Android</b> · Open this page directly in Chrome, sign in,
+                then choose ⋮ → Add to Home screen → Install. A shortcut may
+                open a browser tab if installation is unavailable.
+              </p>
+              <p>
+                <b>iPad or iPhone</b> · Safari → Share → Add to Home Screen →
+                Open as Web App → Add.
+              </p>
+              <p>
+                <b>Mac</b> · Safari → File → Add to Dock.
+              </p>
+            </div>
           )}
           <small>
             {cached
