@@ -1,0 +1,1 @@
+CREATE TABLE revisions (owner TEXT NOT NULL, rev INTEGER NOT NULL, stamp INTEGER NOT NULL, body TEXT NOT NULL, PRIMARY KEY(owner,rev));
