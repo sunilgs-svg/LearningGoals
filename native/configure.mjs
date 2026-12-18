@@ -14,6 +14,7 @@ if (
   throw Error("Expected a private HTTPS Sites origin");
 const read = (p) => fs.readFileSync(p, "utf8"),
   write = (p, v) => fs.writeFileSync(p, v.replaceAll("__SITE__", url.origin));
+fs.mkdirSync("android/app/src/main/java/app/learninggoals/planner", {recursive:true});
 write(
   "android/app/src/main/java/app/learninggoals/planner/MainActivity.java",
   read("native/MainActivity.java"),
